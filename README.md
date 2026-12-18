@@ -4,6 +4,19 @@ Minecraft Paper 1.21.1 / Java 21 companion plugin for the user-provided Festival
 
 FestivalFlow does not replace `FestivalDisaster`, `FestivalChaseMode`, or `FestivalLobby`. It registers only `/festivalflow`, leaving `/festival`, `/chase`, and `/hub` to the original plugins.
 
+## Integrated server bundle: v1.2.8
+
+A full Paper 1.21.1 server folder was assembled from the supplied v1.2.7 server archive with FestivalFlow 0.2.1 and resource pack v0.7.9. The complete server ZIP is delivered separately; it is intentionally not committed here because it contains the user's world, operator and whitelist data. See [deployment/README_SERVER_PACKAGE_KO.md](deployment/README_SERVER_PACKAGE_KO.md).
+
+Package verification:
+- 32/32 static checks passed.
+- 77 files across the five bundled world folders are byte-identical to the supplied archive.
+- All six legacy plugin JARs and Paper build #133 are byte-identical to the original archive.
+- FestivalFlow 0.2.1 is the seventh plugin; the resource pack is v0.7.9.
+- The server's resource-pack URL remains blank until the owner supplies an HTTPS hosting URL. Its SHA-1 is prefilled.
+- The original `eula=true` value is preserved, but the operator must personally review and accept the current Minecraft EULA before launch.
+- The server process was not started; live multiplayer testing remains outstanding.
+
 ## Current milestone: 0.2.1-SNAPSHOT
 
 Implemented:
@@ -65,6 +78,12 @@ The output JAR is written to `build/libs/`.
 - `/festivalflow start both`
 - `/festivalflow status`
 - `/festivalflow stop`
+
+## Deployment support
+
+- `deployment/README_SERVER_PACKAGE_KO.md` — server bundle contents, install and resource-pack URL requirements.
+- `deployment/CHECK_SERVER_FILES.ps1` / `4_VERIFY_SERVER_FILES.bat` — Windows SHA-256 verification for Paper, seven plugins and the resource pack.
+- `deployment/RESOURCEPACK_HASHES.txt` — v0.7.9 hashes.
 
 ## Project contents
 
