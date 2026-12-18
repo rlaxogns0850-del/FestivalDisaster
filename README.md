@@ -8,6 +8,8 @@ FestivalFlow does not replace `FestivalDisaster`, `FestivalChaseMode`, or `Festi
 
 A full Paper 1.21.1 server folder was assembled from the supplied v1.2.7 server archive with FestivalFlow 0.2.1 and resource pack v0.7.9. The complete server ZIP is delivered separately; it is intentionally not committed here because it contains the user's world, operator and whitelist data. See [deployment/README_SERVER_PACKAGE_KO.md](deployment/README_SERVER_PACKAGE_KO.md).
 
+Package checksum: SHA-256 `805672f0d599fa8be2bed79a14aeaf11ea8c0a8ab7ed3165d6b210675089226d` (220,764,827 bytes). See `deployment/SERVER_BUNDLE_HASHES.txt`.
+
 Package verification:
 - 32/32 static checks passed.
 - 77 files across the five bundled world folders are byte-identical to the supplied archive.
