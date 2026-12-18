@@ -6,18 +6,20 @@ FestivalFlow does not replace `FestivalDisaster`, `FestivalChaseMode`, or `Festi
 
 ## Integrated server bundle: v1.2.8
 
-A full Paper 1.21.1 server folder was assembled from the supplied v1.2.7 server archive with FestivalFlow 0.2.1 and resource pack v0.7.9. The complete server ZIP is delivered separately; it is intentionally not committed here because it contains the user's world, operator and whitelist data. See [deployment/README_SERVER_PACKAGE_KO.md](deployment/README_SERVER_PACKAGE_KO.md).
+A public-safe Paper 1.21.1 server bundle was prepared from the supplied v1.2.7 server archive with FestivalFlow 0.2.1 and resource pack v0.7.9. It preserves five world folders and seven plugin JARs, but removes player-specific inventories/progress and operator/whitelist/user-cache entries. The Paper JAR and regenerable runtime caches are downloaded/recreated at first startup. The ZIP is prepared locally but is not yet attached as a GitHub Release asset; use [deployment/UPLOAD_TO_GITHUB_RELEASE.ps1](deployment/UPLOAD_TO_GITHUB_RELEASE.ps1) to publish it from Windows. See [deployment/README_SERVER_PACKAGE_KO.md](deployment/README_SERVER_PACKAGE_KO.md).
 
-Package checksum: SHA-256 `805672f0d599fa8be2bed79a14aeaf11ea8c0a8ab7ed3165d6b210675089226d` (220,764,827 bytes). See `deployment/SERVER_BUNDLE_HASHES.txt`.
+Public bundle checksum: SHA-256 `81b8543f21ac6587b2cd17317cddbd96bb75c5bff732210de963b27d12bc8cf3` (9,340,090 bytes). See `deployment/SERVER_BUNDLE_HASHES.txt`.
 
 Package verification:
-- 32/32 static checks passed.
-- 77 files across the five bundled world folders are byte-identical to the supplied archive.
-- All six legacy plugin JARs and Paper build #133 are byte-identical to the original archive.
+- The public ZIP CRC check passed for all 192 entries.
+- Five world folders and seven plugin JARs are included.
+- Player playerdata/stats/advancements are absent; ops/whitelist/usercache JSON files are empty.
+- Paper build #133 is downloaded from the official Paper endpoint and SHA-256 checked before startup; generated Paper caches are recreated.
 - FestivalFlow 0.2.1 is the seventh plugin; the resource pack is v0.7.9.
 - The server's resource-pack URL remains blank until the owner supplies an HTTPS hosting URL. Its SHA-1 is prefilled.
 - The original `eula=true` value is preserved, but the operator must personally review and accept the current Minecraft EULA before launch.
 - The server process was not started; live multiplayer testing remains outstanding.
+- Public distribution intentionally does not retain player inventories, positions, statistics or advancements.
 
 ## Current milestone: 0.2.1-SNAPSHOT
 
@@ -83,7 +85,8 @@ The output JAR is written to `build/libs/`.
 
 ## Deployment support
 
-- `deployment/README_SERVER_PACKAGE_KO.md` — server bundle contents, install and resource-pack URL requirements.
+- `deployment/README_SERVER_PACKAGE_KO.md` — sanitized server bundle contents, install and resource-pack URL requirements.
+- `deployment/UPLOAD_TO_GITHUB_RELEASE.ps1` — SHA-256-verifying Windows uploader for the public Release asset.
 - `deployment/CHECK_SERVER_FILES.ps1` / `4_VERIFY_SERVER_FILES.bat` — Windows SHA-256 verification for Paper, seven plugins and the resource pack.
 - `deployment/RESOURCEPACK_HASHES.txt` — v0.7.9 hashes.
 
@@ -94,4 +97,4 @@ The output JAR is written to `build/libs/`.
 - `docs/LEGACY_INTEGRATION_AUDIT_KO.md` — analysis of the supplied server files and integration constraints.
 - `tools/validate_resourcepack.py` — static resource-pack validator.
 
-Server runtime files, player data, worlds, operator/ban lists, and the original server archive are excluded from this source repository.
+The source repository itself excludes server runtime files and world binaries. The separately published server bundle includes map/world data only; player-specific data and access-control entries are deliberately excluded.
