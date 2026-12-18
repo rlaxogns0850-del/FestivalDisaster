@@ -4,7 +4,7 @@ Minecraft Paper 1.21.1 / Java 21 companion plugin for the user-provided Festival
 
 FestivalFlow does not replace `FestivalDisaster`, `FestivalChaseMode`, or `FestivalLobby`. It registers only `/festivalflow`, leaving `/festival`, `/chase`, and `/hub` to the original plugins.
 
-## Current milestone: 0.1.0-SNAPSHOT
+## Current milestone: 0.2.0-SNAPSHOT
 
 Implemented:
 - `/festivalflow menu` — OP game-selection inventory.
@@ -14,6 +14,12 @@ Implemented:
 - In `both` mode, watches Mafia `ENDED`, snapshots participants, enrolls the same online players into Chase, confirms the legacy queue accepted them, and dispatches `/chase start`.
 - Blocks automatic transition if the Mafia game was manually stopped or unrelated players are in the Chase queue.
 - Configurable hub auto-enrollment, minimum/maximum participants, and Mafia-to-Chase delay.
+
+## New in 0.2.0-SNAPSHOT — supplemental manor evidence
+
+The supplied server config already defines eight manor mission station keys. The original FestivalDisaster 0.9.8 evidence listener rewards only four (`market`, `workshop`, `haunted`, `tower`). FestivalFlow now adds the remaining four (`puppet`, `candy`, `lantern`, `fortune`) using the supplied resource-pack models 5121–5124. Their default Korean clue descriptions are newly authored drafts and can be changed in `plugins/FestivalFlow/config.yml`; they are not claimed to be original legacy text.
+
+The extension checks the active round, player participation and mission completion, retries when the inventory is full, prevents duplicate clue publication per round, and writes public clues into the existing GameManager evidence list. See `docs/EVIDENCE_EXPANSION_KO.md`.
 
 ## Verification
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-SNAPSHOT — 2026-12-18
+## 0.2.0-SNAPSHOT — 2026-12-18
 
 - Started FestivalFlow as a separate Paper companion plugin to avoid collisions with the supplied legacy plugins.
 - Added the host game-selection inventory and `/festivalflow` administration commands.
@@ -10,3 +10,6 @@
 - Hardened transition against unrelated Chase queue entries and verifies legacy participant registration before starting.
 - Fixed 1.21.1 resource-pack CustomModelData predicates and PAPER override order in resource pack v0.7.9.
 - GitHub Actions run 16 completed successfully: Java 21 + Paper API 1.21.1 `gradle clean test build`; plugin JAR artifact uploaded.
+
+- Added supplemental reward and publication handling for the `puppet`, `candy`, `lantern`, and `fortune` manor stations (CustomModelData 5121–5124).
+- Added config-editable Korean clue drafts, round-level duplicate prevention, inventory-full retry, and unit tests for catalog mappings.

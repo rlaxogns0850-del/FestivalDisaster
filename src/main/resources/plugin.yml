@@ -1,5 +1,5 @@
 name: FestivalFlow
-version: 0.1.0-SNAPSHOT
+version: 0.2.0-SNAPSHOT
 main: io.github.festivaldisaster.flow.bukkit.FestivalFlowPlugin
 api-version: '1.21'
 softdepend: [FestivalDisaster, FestivalChaseMode, FestivalLobby]

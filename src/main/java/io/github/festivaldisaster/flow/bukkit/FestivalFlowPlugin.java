@@ -4,6 +4,7 @@ import io.github.festivaldisaster.flow.core.FlowMode;
 import io.github.festivaldisaster.flow.core.FlowSession;
 import io.github.festivaldisaster.flow.core.FlowStage;
 import io.github.festivaldisaster.flow.core.TransitionDecision;
+import io.github.festivaldisaster.flow.evidence.EvidenceExpansionListener;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -62,6 +63,7 @@ public final class FestivalFlowPlugin extends JavaPlugin implements Listener, Co
         getCommand("festivalflow").setExecutor(this);
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getScheduler().runTaskTimer(this, this::tick, 1L, 1L);
+        EvidenceExpansionListener.registerIfAvailable(this);
         getLogger().info("FestivalFlow enabled. Legacy game plugins are controlled through their existing commands/API.");
     }
 
