@@ -23,9 +23,9 @@ The extension checks the active round, player participation and mission completi
 
 ## Verification
 
-- GitHub Actions run 16: **Gradle `clean test build` passed** on Java 21 against Paper API 1.21.1. The plugin JAR artifact was uploaded successfully.
+- GitHub Actions run 20 (`963a63d`): **Gradle `clean test build` passed** on Java 21 against Paper API 1.21.1. The 0.2.0 plugin JAR artifact was uploaded and inspected.
 - Local Java 21 syntax/bytecode check against temporary Bukkit stubs: passed.
-- Seven flow-state unit tests: passed.
+- Ten JUnit tests: seven flow-state tests and three supplemental-evidence catalog tests passed.
 - Resource pack v0.7.9: ZIP integrity, all 59 JSON files, numeric/sorted 1.21.1 CustomModelData predicates, and model/texture/sound references passed validation.
 - 46 existing PNG/OGG assets are byte-identical to v0.7.8.
 
@@ -33,13 +33,13 @@ Not yet verified:
 - Installing the plugin into the actual supplied Paper server and running it with 4–16 live players.
 - Actual in-game GUI/resource-pack appearance and end-to-end Mafia-to-Chase transition.
 - The legacy core plugin source was not included in the provided archive; integration uses the supplied JARs and a version-specific read-only reflection check of `FestivalChaseMode 1.5.0` fields.
-- CustomModelData 5121–5124 is present in the resource pack but has not been confirmed as part of the legacy evidence-give logic.
+- The four new station rewards use a read-only/private reflection adapter to FestivalDisaster 0.9.8; live server behavior still needs in-game confirmation.
 - Mansion/city world building or edits. Existing worlds are preserved and were not rebuilt.
 
 ## Install
 
 1. Keep all six original server plugins and all world folders unchanged.
-2. Back up the server, then copy `FestivalFlow-0.1.0-SNAPSHOT.jar` into `plugins/`.
+2. Back up the server, then copy `FestivalFlow-0.2.0-SNAPSHOT.jar` into `plugins/`.
 3. Restart Paper 1.21.1.
 4. As an OP in the shared lobby, run `/festivalflow menu`.
 5. Review `plugins/FestivalFlow/config.yml`. Set `auto-join-all-in-hub: false` if hub spectators should not be auto-enrolled.
