@@ -13,6 +13,7 @@
 - `server.properties`는 MOTD와 리소스팩 SHA-1만 변경했습니다. URL은 실제 HTTPS 호스팅 주소가 없으므로 빈 값으로 유지했습니다.
 - 원본 `eula=true`, 화이트리스트, 운영자 파일을 그대로 보존했습니다. 현재 EULA 동의 여부는 서버 운영자가 직접 확인해야 합니다.
 - 전체 배포 폴더 정적 검수 32/32 통과. 기존 월드/플러그인 보존, JAR/설정 메타데이터, resource pack 59 JSON 및 네 CMD/model mapping 검사 포함.
+- 최종 ZIP: 220,764,827 bytes, SHA-256 `805672f0d599fa8be2bed79a14aeaf11ea8c0a8ab7ed3165d6b210675089226d`; 압축 CRC 및 318 entries 확인.
 - Windows PowerShell 검수기는 패키지에 포함했지만, 이 Linux 작업 환경에는 PowerShell 실행기가 없어 실제 Windows 실행 검사는 하지 않았습니다.
 - Paper 서버 프로세스를 실행하거나 월드에 쓰기를 수행하지 않았습니다. 실제 4~16명 플레이 테스트는 남아 있습니다.
 - 개인 월드/ops/whitelist가 들어간 전체 서버 ZIP은 공개 GitHub에 올리지 않았습니다. 소스, 설치 안내와 검수 도구를 저장소에 커밋했습니다.
