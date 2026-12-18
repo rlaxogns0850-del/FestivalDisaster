@@ -25,9 +25,9 @@ The existing FestivalLobby portal pads are intentionally unchanged: the left dis
 
 ## Verification
 
-- GitHub Actions run 20 (`963a63d`): **Gradle `clean test build` passed** on Java 21 against Paper API 1.21.1. The 0.2.0 plugin JAR artifact was uploaded and inspected.
-- Local Java 21 syntax/bytecode check against temporary Bukkit stubs: passed.
-- Ten JUnit tests: seven flow-state tests and three supplemental-evidence catalog tests passed.
+- GitHub Actions run 24 (`7266a30`): **Gradle `clean test build` passed** on Java 21 against Paper API 1.21.1. The 0.2.1 plugin JAR artifact was uploaded, downloaded and inspected.
+- Fifteen JUnit tests passed: seven flow-state tests, three clue catalog tests, and five round-ledger tests.
+- The downloaded 0.2.1 JAR contains nine classes and Java 21 bytecode (class major 65); its embedded config retains the hub settings and all four new station mappings.
 - Resource pack v0.7.9: ZIP integrity, all 59 JSON files, numeric/sorted 1.21.1 CustomModelData predicates, and model/texture/sound references passed validation.
 - 46 existing PNG/OGG assets are byte-identical to v0.7.8.
 
