@@ -30,30 +30,31 @@
 | 항목 | 결과 | 검수 방식 |
 |---|---|---|
 | Java 21 문법 및 바이트코드 생성 | 통과 | 임시 최소 Bukkit API 스텁에 대한 `javac --release 21` 컴파일 |
-| 흐름 상태 전이 | 통과 | Mafia→Chase, 수동 중단, 중복 시작 방지, Mafia only, Chase only, abort 후 재시작 시나리오 스모크 테스트 |
-| FestivalFlow Java 전체 소스 컴파일 | 통과(제한적) | Java 21 `javac --release 21`, 임시 최소 Bukkit API 스텁 기준. Paper API 바이너리 호환성 검증은 아님 |
+| 실제 Paper API 1.21.1 기반 Gradle 빌드 | 통과 | GitHub Actions run 16, Java 21, `gradle clean test build` 성공 |
+| 흐름 상태 전이 | 통과 | Mafia→Chase, 수동 중단, 중복 시작 방지, Mafia only, Chase only, abort 후 재시작 시나리오 7개 테스트 |
+| GitHub Actions 플러그인 산출물 | 통과 | `FestivalFlow-0.1.0-SNAPSHOT.jar` artifact 업로드 성공 |
+| JAR 내부 메타데이터 | 통과 | `plugin.yml`, 메인 클래스, Java class major version 65 확인 |
 | plugin.yml / config.yml | 통과 | YAML 파서 로드 |
 | 리소스팩 ZIP 무결성 | 통과 | ZIP CRC 검사 |
-| 리소스팩 JSON | 통과 | 전체 JSON 파싱 |
+| 리소스팩 JSON | 통과 | 전체 JSON 59개 파싱 |
 | CustomModelData 1.21.1 형식 | 통과 | 숫자형 predicate 및 오름차순 검사 |
 | 모델/텍스처/사운드 경로 | 통과 | 참조 리소스 존재 검사 |
 | 기존 PNG / OGG 보존 | 통과 | 원본 v0.7.8과 수정본 v0.7.9의 46개 PNG/OGG 바이트 비교 |
-| Gradle clean test build | 미실행 | 실행 환경에 Gradle 미설치, Paper API 미캐시 |
-| 실제 Paper 1.21.1 설치/기동 | 미실행 | 실제 서버 런타임 통합 테스트 전 |
+| 실제 Paper 서버 설치/기동 | 미실행 | 실제 서버 런타임 통합 테스트 전 |
 | 4~16명 플레이 테스트 | 미실행 | 실제 온라인 플레이어 환경 필요 |
+| 인게임 시각 검수 | 미실행 | 실제 클라이언트 리소스팩/서버 연결 필요 |
 
 ## 아직 남은 작업
 
-- GitHub Actions에서 실제 Paper 1.21.1 API 의존성을 받아 Gradle compile/test/build 실행 및 결과 확인.
-- 실제 Paper 1.21.1 Gradle 빌드 및 테스트 환경에서 compile/test/build 실행.
 - 실제 서버에 FestivalFlow JAR 설치 후 메뉴, 포털 대기열, Mafia 종료→Chase 자동 전환을 4명 이상으로 테스트.
 - CustomModelData 5121~5124 증거 지급/등록 로직 구현 및 인게임 검증.
 - 역할 GUI/증거 UI/미션 GUI/추격전 UI의 실제 리소스팩 연결 상태 확인.
-- 기존 월드의 구조물/실내 조명/건축 상태에 대한 인게임 시각 검수는 아직 하지 않았습니다.
+- 기존 월드의 구조물/실내 조명/건축 상태에 대한 인게임 시각 검수.
+- 추격전 플러그인 내부 `joined`/`phase` 필드가 업데이트 시 바뀌면 연동부를 다시 맞춰야 합니다.
 
 ## 안전 / 보존
 
 - 원본 서버 ZIP 및 세 월드 데이터를 덮어쓰거나 변경하지 않았습니다.
 - EULA 설정을 변경하거나 Paper 서버를 실행하지 않았습니다.
 - 서버 운영 파일, 월드, 플레이어 데이터, 운영자 목록은 GitHub에 업로드하지 않습니다.
-- 이 상태는 1차 개발 소스 마일스톤이며, 완성/실서버 검증 완료 상태가 아닙니다.
+- 이 상태는 1차 개발 소스 마일스톤이며, 실서버 플레이 검증 완료 상태가 아닙니다.
