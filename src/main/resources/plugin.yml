@@ -1,0 +1,16 @@
+name: FestivalFlow
+version: 0.1.0-SNAPSHOT
+main: io.github.festivaldisaster.flow.bukkit.FestivalFlowPlugin
+api-version: '1.21'
+softdepend: [FestivalDisaster, FestivalChaseMode, FestivalLobby]
+author: Festival Server Team
+description: Adds a shared-lobby game selector and safe Mafia-to-Chase flow without replacing legacy game plugins.
+commands:
+  festivalflow:
+    description: Shared lobby game flow controller
+    usage: /festivalflow <menu|start|status|stop>
+    permission: festivalflow.admin
+permissions:
+  festivalflow.admin:
+    description: Select and manage the shared lobby game flow
+    default: op
