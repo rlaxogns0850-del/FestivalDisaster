@@ -1,0 +1,7 @@
+hub-world: festival_lobby
+max-auto-join-players: 16
+minimum-start-players: 4
+# All online players standing in the shared hub world are enrolled when the host starts a mode.
+auto-join-all-in-hub: true
+# Delay after the legacy Mafia plugin reports ENDED before queuing players into Chase.
+mafia-to-chase-delay-ticks: 10
