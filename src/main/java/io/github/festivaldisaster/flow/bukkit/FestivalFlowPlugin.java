@@ -405,7 +405,7 @@ public final class FestivalFlowPlugin extends JavaPlugin implements Listener, Co
         int minimum = Math.max(1, getConfig().getInt("minimum-start-players", 4));
         int maximum = Math.max(minimum, getConfig().getInt("max-auto-join-players", 16));
         if (returningPlayers.size() < minimum) {
-            notifyHost("마피아 참가자 중 접속 중인 인원이 " + returningPlayers.size() + "명뿐이라 자동 추격전을 시작하지 못했습니다. /chase join 후 /chase startﱜ 직접 시작할 수 있습니다.");
+            notifyHost("마피아 참가자 중 접속 중인 인원이 " + returningPlayers.size() + "명뿐이라 자동 추격전을 시작하지 못했습니다. /chase join 후 /chase start로 직접 시작할 수 있습니다.");
             finishFlowAfterTransitionFailure();
             return;
         }
