@@ -3,7 +3,7 @@
 작업일: 2026-12-18
 기준 자료: 사용자가 제공한 `Festival-Two-Games-Paper-Server-v1.2.7-SharedLobby.zip` 및 `FestivalDisaster-UI-ResourcePack-1.21.1-v0.7.8.zip`
 
-## 두 번째 마일스톤 — 0.2.1-SNAPSHOT 빌드 완료
+## 두 번째 마일스톤 — 0.2.1-SNAPSHOT 빌드·검수 완료
 
 - 추가 구현: `puppet`, `candy`, `lantern`, `fortune` 네 미션의 증거 아이템 지급 및 공개 처리.
 - 5121~5124 리소스팩 모델·기본 재료 매핑 완료.
@@ -12,10 +12,11 @@
 - 인벤토리가 가득 찬 경우 최초 완료자의 스테이션 예약을 유지해 다른 참가자에게 중복 지급되지 않도록 보완.
 - 기존 로비 월드/최소·최대 인원/자동 참가/전환 지연 설정을 config.yml에 보존.
 - 이번 새 단서 문구는 리소스팩 명칭과 station 주제를 바탕으로 새로 작성한 편집 가능한 초안이며, 기존 플러그인 원문을 복원한 문구가 아님.
-- GitHub Actions run 50255177628에서 Java 21 + Paper API 1.21.1 기반 `gradle clean test build` 성공.
+- GitHub Actions run 24 (`50255827412`, commit `7266a30`)에서 Java 21 + Paper API 1.21.1 기반 `gradle clean test build` 성공.
 - JUnit 15개 테스트(흐름 상태 7개 + 증거 카탈로그 3개 + 라운드별 스테이션 보상 원장 5개) 통과.
-- 빌드 JAR `FestivalFlow-0.2.0-SNAPSHOT.jar` 30,926 bytes, SHA-256 `2d783bc75e8e80641e406d6bb5d29fe1725ae5da3f243880a47ff7a6874c518b`.
-- ZIP에서 JAR를 추출해 CRC, `plugin.yml`, 메인 클래스 및 8개 class 파일(Java major 65) 확인.
+- 빌드 JAR `FestivalFlow-0.2.1-SNAPSHOT.jar` 30,743 bytes, SHA-256 `a1f89b495bd311dc2a005844addae3acc5b0595195e50561c8b304e8088da974`.
+- ZIP에서 JAR를 추출해 CRC, `plugin.yml` 0.2.1, 메인 클래스 및 9개 class 파일(Java major 65) 확인.
+- JAR 내장 config.yml에서 `festival_lobby`, 최소 4명, 최대 16명 및 5121~5124 네 station 구성이 보존된 것까지 검증.
 
 ## 0.1.0 마일스톤 — 구현 항목
 
@@ -38,17 +39,17 @@
 - FestivalDisaster 0.9.8의 증거 데이터 매핑은 5113~5120까지만 확인했습니다.
 - 리소스팩에는 5121~5124 모델도 있지만 현재 제공된 FestivalDisaster 0.9.8의 게임 로직에서 지급·등록 매핑은 확인되지 않았습니다.
 - 기존 두 핵심 게임 플러그인의 전체 소스는 제공되지 않았으므로 바이너리를 그대로 유지하고 외부 확장 플러그인으로 연동합니다.
-- 0.2.1의 추가 보상 중복 방지 코드는 GitHub 저장 직후 Paper API 빌드 재검증 예정이며, 실제 인게임 테스트 전입니다.
+- 0.2.1의 보상 중복 방지 코드는 Paper API Gradle 빌드와 단위 테스트를 통과했지만, 실제 인게임에서 플레이어 여러 명이 동시에 미션을 완료하는 테스트는 아직 하지 않았습니다.
 
-## 검수 결과 (0.2.0 빌드 및 0.2.1 수정 진행)
+## 검수 결과 (0.2.1 기준)
 
 | 항목 | 결과 | 검수 방식 |
 |---|---|---|
 | Java 21 문법 및 바이트코드 생성 | 통과 | 임시 최소 Bukkit API 스텁에 대한 `javac --release 21` 컴파일 |
-| 실제 Paper API 1.21.1 기반 Gradle 빌드 | 통과 | GitHub Actions run 20, Java 21, `gradle clean test build` 성공 |
+| 실제 Paper API 1.21.1 기반 Gradle 빌드 | 통과 | GitHub Actions run 24, Java 21, `gradle clean test build` 성공 |
 | 상태 흐름 / 증거 카탈로그 / 보상 중복 방지 | 통과 | 15개 JUnit 테스트: 상태 전이 7개 + 카탈로그 3개 + 라운드 원장 5개 |
-| GitHub Actions 플러그인 산출물 | 통과 | `FestivalFlow-0.2.0-SNAPSHOT.jar` artifact 업로드 및 다운로드 후 JAR 내부 확인 |
-| JAR 내부 메타데이터 | 통과 | `plugin.yml` 0.2.0, 메인 클래스, 8개 class 파일, Java class major version 65 확인 |
+| GitHub Actions 플러그인 산출물 | 통과 | `FestivalFlow-0.2.1-SNAPSHOT.jar` artifact 업로드 및 다운로드 후 JAR 내부 확인 |
+| JAR 내부 메타데이터 | 통과 | `plugin.yml` 0.2.1, 메인 클래스, 9개 class 파일, Java class major version 65 확인 |
 | plugin.yml / config.yml | 통과 | YAML 파서 로드 |
 | 리소스팩 ZIP 무결성 | 통과 | ZIP CRC 검사 |
 | 리소스팩 JSON | 통과 | 전체 JSON 59개 파싱 |
