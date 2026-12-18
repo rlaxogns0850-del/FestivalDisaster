@@ -1,8 +1,17 @@
-FestivalDisaster-Server-v1.2.8-Paper-1.21.1.zip
-Size: 220,764,827 bytes
-SHA-256: 805672f0d599fa8be2bed79a14aeaf11ea8c0a8ab7ed3165d6b210675089226d
-SHA-1: 79bd81bcb8f1a93222cf13994203ff8f4a746cac
-ZIP entries: 318
-Uncompressed file bytes: 271,566,484
+FestivalDisaster public server release bundle v1.2.8
+File: FestivalDisaster-Server-v1.2.8-Paper-1.21.1-PUBLIC.zip
+Size: 9,340,090 bytes
+SHA-256: 81b8543f21ac6587b2cd17317cddbd96bb75c5bff732210de963b27d12bc8cf3
+SHA-1: c3bbc182c6f2fdf5c9825cdc768b345ef5ed2d9c
+ZIP entries: 192
+ZIP CRC: PASS
 
-The full ZIP is delivered as a separate artifact. It is not committed to this public repository because it contains the user's server worlds and access-control/player data.
+Public-distribution contents:
+- Five world folders are included: world, world_the_end, festival_lobby, festival_disaster_manor_v6, festival_chase_440_v7.
+- Seven plugin JARs and their configurations are included.
+- Resource pack v0.7.9, rollback copy v0.7.8, source, QA reports and startup scripts are included.
+- Paper server JAR and generated libraries/cache/versions/remap artifacts are intentionally omitted; first startup downloads official Paper 1.21.1 build #133 and recreates regenerable files.
+- ops.json, whitelist.json and usercache.json are empty.
+- Player-specific playerdata, stats and advancements have been removed. World terrain/builds remain, but player inventory and personal progress are not retained.
+
+The ZIP has been prepared and checked locally. It has not yet been attached as a GitHub Release asset. Run deployment/UPLOAD_TO_GITHUB_RELEASE.ps1 from a folder containing the ZIP and its .sha256 file to create/update the public Release.
