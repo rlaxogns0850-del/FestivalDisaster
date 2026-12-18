@@ -1,15 +1,18 @@
-# 제작 상태 — FestivalFlow 통합 1차 마일스톤
+# 제작 상태 — FestivalFlow 통합 2차 마일스톤
 
 작업일: 2026-12-18
 기준 자료: 사용자가 제공한 `Festival-Two-Games-Paper-Server-v1.2.7-SharedLobby.zip` 및 `FestivalDisaster-UI-ResourcePack-1.21.1-v0.7.8.zip`
 
-## 두 번째 마일스톤 — 0.2.0-SNAPSHOT 진행 중
+## 두 번째 마일스톤 — 0.2.0-SNAPSHOT 빌드 완료
 
 - 추가 구현: `puppet`, `candy`, `lantern`, `fortune` 네 미션의 증거 아이템 지급 및 공개 처리.
 - 5121~5124 리소스팩 모델·기본 재료 매핑 완료.
 - 기존 `GameManager.addEvidence(zone, description, false)` 기록부에 연동.
 - 이번 새 단서 문구는 리소스팩 명칭과 station 주제를 바탕으로 새로 작성한 편집 가능한 초안이며, 기존 플러그인 원문을 복원한 문구가 아님.
-- Java 21 순수 카탈로그 스모크 테스트, 설정 YAML, 리소스팩 정적 참조 검사는 통과. Paper API Gradle 검증은 GitHub Actions 재실행 후 기재.
+- GitHub Actions run 50255177628에서 Java 21 + Paper API 1.21.1 기반 `gradle clean test build` 성공.
+- JUnit 10개 테스트(기존 흐름 7개 + 새 증거 카탈로그 3개) 통과.
+- 빌드 JAR `FestivalFlow-0.2.0-SNAPSHOT.jar` 30,926 bytes, SHA-256 `2d783bc75e8e80641e406d6bb5d29fe1725ae5da3f243880a47ff7a6874c518b`.
+- ZIP에서 JAR를 추출해 CRC, `plugin.yml`, 메인 클래스 및 8개 class 파일(Java major 65) 확인.
 
 ## 0.1.0 마일스톤 — 구현 항목
 
@@ -33,22 +36,22 @@
 - 리소스팩에는 5121~5124 모델도 있지만 현재 제공된 FestivalDisaster 0.9.8의 게임 로직에서 지급·등록 매핑은 확인되지 않았습니다.
 - 기존 두 핵심 게임 플러그인의 전체 소스는 제공되지 않았으므로 바이너리를 그대로 유지하고 외부 확장 플러그인으로 연동합니다.
 
-## 검수 결과 (0.1.0 기준; 0.2.0 CI 대기)
+## 검수 결과 (0.2.0 기준)
 
 | 항목 | 결과 | 검수 방식 |
 |---|---|---|
 | Java 21 문법 및 바이트코드 생성 | 통과 | 임시 최소 Bukkit API 스텁에 대한 `javac --release 21` 컴파일 |
-| 실제 Paper API 1.21.1 기반 Gradle 빌드 | 통과 | GitHub Actions run 16, Java 21, `gradle clean test build` 성공 |
-| 흐름 상태 전이 | 통과 | Mafia→Chase, 수동 중단, 중복 시작 방지, Mafia only, Chase only, abort 후 재시작 시나리오 7개 테스트 |
-| GitHub Actions 플러그인 산출물 | 통과 | `FestivalFlow-0.1.0-SNAPSHOT.jar` artifact 업로드 성공 |
-| JAR 내부 메타데이터 | 통과 | `plugin.yml`, 메인 클래스, Java class major version 65 확인 |
+| 실제 Paper API 1.21.1 기반 Gradle 빌드 | 통과 | GitHub Actions run 20, Java 21, `gradle clean test build` 성공 |
+| 상태 흐름 / 증거 카탈로그 | 통과 | JUnit 10개: 상태 전이 7개 + 증거 스테이션/재료/CMD 매핑 3개 |
+| GitHub Actions 플러그인 산출물 | 통과 | `FestivalFlow-0.2.0-SNAPSHOT.jar` artifact 업로드 및 다운로드 후 JAR 내부 확인 |
+| JAR 내부 메타데이터 | 통과 | `plugin.yml` 0.2.0, 메인 클래스, 8개 class 파일, Java class major version 65 확인 |
 | plugin.yml / config.yml | 통과 | YAML 파서 로드 |
 | 리소스팩 ZIP 무결성 | 통과 | ZIP CRC 검사 |
 | 리소스팩 JSON | 통과 | 전체 JSON 59개 파싱 |
 | CustomModelData 1.21.1 형식 | 통과 | 숫자형 predicate 및 오름차순 검사 |
 | 모델/텍스처/사운드 경로 | 통과 | 참조 리소스 존재 검사 |
 | 기존 PNG / OGG 보존 | 통과 | 원본 v0.7.8과 수정본 v0.7.9의 46개 PNG/OGG 바이트 비교 |
-| 실제 Paper 서버 설치/기동 | 미실행 | 실제 서버 런타임 통합 테스트 전 |
+| 실제 Paper 서버 설치/기동 | 미실행 | Paper API Gradle 빌드만 완료. 실제 서버 프로세스 기동은 미실행 |
 | 4~16명 플레이 테스트 | 미실행 | 실제 온라인 플레이어 환경 필요 |
 | 인게임 시각 검수 | 미실행 | 실제 클라이언트 리소스팩/서버 연결 필요 |
 
