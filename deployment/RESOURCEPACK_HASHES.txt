@@ -1,0 +1,6 @@
+FestivalDisaster-UI-ResourcePack-1.21.1-v0.7.9.zip
+SHA-256: e37cab8de884aef2112bc342601279eebeff9e95572e6422d6b9b24391ab575b
+SHA-1 (server.properties): 1a3976df950f1be6a67d60e067afe6a70ccd83c7
+
+Minecraft Java 1.21.1 / pack_format 34
+The SHA-1 is set in the delivered server.properties. resource-pack URL remains blank until the server owner provides a direct HTTPS hosting URL.
