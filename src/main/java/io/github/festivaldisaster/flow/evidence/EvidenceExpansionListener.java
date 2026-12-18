@@ -20,7 +20,6 @@ import java.lang.reflect.Method;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -39,8 +38,7 @@ public final class EvidenceExpansionListener implements Listener {
     private final Object gameManager;
     private final Map<String, EvidenceClueSpec> cluesByStation = new LinkedHashMap<>();
     private final Map<String, EvidenceClueSpec> cluesByItem = new HashMap<>();
-    private final Set<UUID> rewardedPlayers = new LinkedHashSet<>();
-    private final Set<String> publishedKeys = new LinkedHashSet<>();
+    private final EvidenceRoundLedger roundLedger = new EvidenceRoundLedger();
     private final Map<UUID, Long> inventoryWarningTicks = new HashMap<>();
 
     private Method stateMethod;
@@ -162,7 +160,7 @@ public final class EvidenceExpansionListener implements Listener {
             player.sendMessage(PREFIX + "게임 진행 중에만 증거를 공개할 수 있습니다.");
             return;
         }
-        if (publishedKeys.contains(clue.key())) {
+        if (!roundLedger.canPublish(clue.key())) {
             player.sendMessage(PREFIX + "같은 종류의 증거가 이미 게시되었습니다.");
             return;
         }
@@ -175,7 +173,10 @@ public final class EvidenceExpansionListener implements Listener {
             return;
         }
 
-        publishedKeys.add(clue.key());
+        if (!roundLedger.markPublished(clue.key())) {
+            player.sendMessage(PREFIX + "같은 종류의 증거가 이미 게시되었습니다.");
+            return;
+        }
         consumeOne(player, item);
         player.sendMessage(PREFIX + "§a증거가 게시판에 공개되었습니다: §e" + clue.itemName());
         player.sendMessage(PREFIX + "§7공개자는 다른 플레이어에게 표시되지 않습니다.");
@@ -194,7 +195,7 @@ public final class EvidenceExpansionListener implements Listener {
         if (!"ACTIVE".equalsIgnoreCase(state) && !"MEETING".equalsIgnoreCase(state)) return;
 
         for (Object value : readParticipants()) {
-            if (!(value instanceof UUID uuid) || rewardedPlayers.contains(uuid)) continue;
+            if (!(value instanceof UUID uuid)) continue;
             Player player = Bukkit.getPlayer(uuid);
             if (player != null && player.isOnline()) rewardIfMissionWasCompleted(player);
         }
@@ -206,8 +207,7 @@ public final class EvidenceExpansionListener implements Listener {
         boolean enteringRoleReveal = "ROLE_REVEAL".equalsIgnoreCase(state)
                 && (lastState == null || !"ROLE_REVEAL".equalsIgnoreCase(lastState));
         if ("WAITING".equalsIgnoreCase(state) || "ENDED".equalsIgnoreCase(state) || enteringRoleReveal) {
-            rewardedPlayers.clear();
-            publishedKeys.clear();
+            roundLedger.reset();
             inventoryWarningTicks.clear();
         }
         lastState = state;
@@ -215,7 +215,7 @@ public final class EvidenceExpansionListener implements Listener {
 
     private void rewardIfMissionWasCompleted(Player player) {
         UUID uuid = player.getUniqueId();
-        if (rewardedPlayers.contains(uuid) || !isParticipant(uuid)) return;
+        if (!isParticipant(uuid)) return;
         String state = readState();
         if (!"ACTIVE".equalsIgnoreCase(state) && !"MEETING".equalsIgnoreCase(state)) return;
 
@@ -225,6 +225,7 @@ public final class EvidenceExpansionListener implements Listener {
             String station = String.valueOf(mission.getClass().getMethod("station").invoke(mission));
             EvidenceClueSpec clue = cluesByStation.get(station);
             if (clue == null || !isMissionCompleted(uuid)) return;
+            if (!roundLedger.claimReward(clue.station(), uuid)) return;
 
             Material material = Material.matchMaterial(clue.material());
             if (material == null) return;
@@ -250,7 +251,7 @@ public final class EvidenceExpansionListener implements Listener {
                 return;
             }
 
-            rewardedPlayers.add(uuid);
+            roundLedger.markRewarded(clue.station(), uuid);
             player.sendMessage(PREFIX + "§a임무 증거 획득: §e" + clue.itemName());
             player.sendMessage(PREFIX + "§7이 증거를 공개할 시점은 직접 판단하세요.");
         } catch (ReflectiveOperationException | RuntimeException ex) {

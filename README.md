@@ -4,7 +4,7 @@ Minecraft Paper 1.21.1 / Java 21 companion plugin for the user-provided Festival
 
 FestivalFlow does not replace `FestivalDisaster`, `FestivalChaseMode`, or `FestivalLobby`. It registers only `/festivalflow`, leaving `/festival`, `/chase`, and `/hub` to the original plugins.
 
-## Current milestone: 0.2.0-SNAPSHOT
+## Current milestone: 0.2.1-SNAPSHOT
 
 Implemented:
 - `/festivalflow menu` — OP game-selection inventory.
@@ -17,9 +17,9 @@ Implemented:
 
 ## New in 0.2.0-SNAPSHOT — supplemental manor evidence
 
-The supplied server config already defines eight manor mission station keys. The original FestivalDisaster 0.9.8 evidence listener rewards only four (`market`, `workshop`, `haunted`, `tower`). FestivalFlow now adds the remaining four (`puppet`, `candy`, `lantern`, `fortune`) using the supplied resource-pack models 5121–5124. Their default Korean clue descriptions are newly authored drafts and can be changed in `plugins/FestivalFlow/config.yml`; they are not claimed to be original legacy text.
+The supplied server config already defines eight manor mission station keys. The original FestivalDisaster 0.9.8 evidence listener rewards only four (`market`, `workshop`, `haunted`, `tower`). FestivalFlow now adds the remaining four (`puppet`, `candy`, `lantern`, `fortune`) using the supplied resource-pack models 5121–5124. The legacy game assigns its eight station templates cyclically, so a station can go to more than one player in a round; FestivalFlow grants each station's clue to only the first participant who completes it. Their default Korean clue descriptions are newly authored drafts and can be changed in `plugins/FestivalFlow/config.yml`; they are not claimed to be original legacy text.
 
-The extension checks the active round, player participation and mission completion, retries when the inventory is full, prevents duplicate clue publication per round, and writes public clues into the existing GameManager evidence list. See `docs/EVIDENCE_EXPANSION_KO.md`.
+The extension checks the active round, player participation and mission completion, reserves a station clue for the first completer (retaining that reservation while their inventory is full), retries after space is cleared, and prevents duplicate clue publication per round, and writes public clues into the existing GameManager evidence list. See `docs/EVIDENCE_EXPANSION_KO.md`.
 
 ## Verification
 
@@ -39,7 +39,7 @@ Not yet verified:
 ## Install
 
 1. Keep all six original server plugins and all world folders unchanged.
-2. Back up the server, then copy `FestivalFlow-0.2.0-SNAPSHOT.jar` into `plugins/`.
+2. Back up the server, then copy `FestivalFlow-0.2.1-SNAPSHOT.jar` into `plugins/`.
 3. Restart Paper 1.21.1.
 4. As an OP in the shared lobby, run `/festivalflow menu`.
 5. Review `plugins/FestivalFlow/config.yml`. Set `auto-join-all-in-hub: false` if hub spectators should not be auto-enrolled.
