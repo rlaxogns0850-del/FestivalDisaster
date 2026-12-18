@@ -1,7 +1,21 @@
-# 제작 상태 — FestivalFlow 통합 2차 마일스톤
+# 제작 상태 — FestivalFlow 통합 서버 v1.2.8
 
 작업일: 2026-12-18
 기준 자료: 사용자가 제공한 `Festival-Two-Games-Paper-Server-v1.2.7-SharedLobby.zip` 및 `FestivalDisaster-UI-ResourcePack-1.21.1-v0.7.8.zip`
+
+## 세 번째 마일스톤 — 전체 서버 패키지 v1.2.8 생성 완료
+
+- 사용자가 제공한 Paper 1.21.1 서버 ZIP을 기준으로 실행 폴더를 재구성하고 FestivalFlow 0.2.1과 리소스팩 v0.7.9를 통합했습니다.
+- 기존 월드 5개(world, world_the_end, festival_lobby, festival_disaster_manor_v6, festival_chase_440_v7)의 77개 파일을 원본 ZIP과 바이트 비교해 동일함을 확인했습니다.
+- 기존 플러그인 6개 JAR와 Paper 1.21.1 build #133 JAR도 SHA-256/바이트 비교로 원본과 동일함을 확인했습니다.
+- FestivalFlow를 일곱 번째 플러그인으로 추가하고 `plugins/FestivalFlow/config.yml`을 JAR 내부 기본 설정에서 복사했습니다.
+- v0.7.8 리소스팩 원본을 롤백용으로 보관하고 v0.7.9를 활성 배포 팩으로 교체했습니다.
+- `server.properties`는 MOTD와 리소스팩 SHA-1만 변경했습니다. URL은 실제 HTTPS 호스팅 주소가 없으므로 빈 값으로 유지했습니다.
+- 원본 `eula=true`, 화이트리스트, 운영자 파일을 그대로 보존했습니다. 현재 EULA 동의 여부는 서버 운영자가 직접 확인해야 합니다.
+- 전체 배포 폴더 정적 검수 32/32 통과. 기존 월드/플러그인 보존, JAR/설정 메타데이터, resource pack 59 JSON 및 네 CMD/model mapping 검사 포함.
+- Windows PowerShell 검수기는 패키지에 포함했지만, 이 Linux 작업 환경에는 PowerShell 실행기가 없어 실제 Windows 실행 검사는 하지 않았습니다.
+- Paper 서버 프로세스를 실행하거나 월드에 쓰기를 수행하지 않았습니다. 실제 4~16명 플레이 테스트는 남아 있습니다.
+- 개인 월드/ops/whitelist가 들어간 전체 서버 ZIP은 공개 GitHub에 올리지 않았습니다. 소스, 설치 안내와 검수 도구를 저장소에 커밋했습니다.
 
 ## 두 번째 마일스톤 — 0.2.1-SNAPSHOT 빌드·검수 완료
 
@@ -68,9 +82,15 @@
 - 기존 월드의 구조물/실내 조명/건축 상태에 대한 인게임 시각 검수.
 - 추격전 플러그인 내부 `joined`/`phase` 필드가 업데이트 시 바뀌면 연동부를 다시 맞춰야 합니다.
 
+## 서버 패키지에서 미완료인 검증
+
+- Windows 11에서 `2_START_SERVER.bat` 실행 후 Paper 콘솔의 플러그인 enable 로그 확인.
+- OP 메뉴의 3개 선택지, 좌우 로비 입장대, 증거 공개 게시판과 4~16명 연속 진행 실플레이.
+- 리소스팩 자동 다운로드는 실제 HTTPS URL 설정 후 별도 확인해야 합니다.
+
 ## 안전 / 보존
 
 - 원본 서버 ZIP 및 세 월드 데이터를 덮어쓰거나 변경하지 않았습니다.
 - EULA 설정을 변경하거나 Paper 서버를 실행하지 않았습니다.
 - 서버 운영 파일, 월드, 플레이어 데이터, 운영자 목록은 GitHub에 업로드하지 않습니다.
-- 이 상태는 2차 개발 소스 마일스톤이며, 실서버 플레이 검증 완료 상태가 아닙니다.
+- 이 상태는 서버 패키지까지 구성한 3차 마일스톤이며, 실서버 플레이 검증 완료 상태가 아닙니다.
