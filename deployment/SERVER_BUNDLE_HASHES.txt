@@ -1,0 +1,8 @@
+FestivalDisaster-Server-v1.2.8-Paper-1.21.1.zip
+Size: 220,764,827 bytes
+SHA-256: 805672f0d599fa8be2bed79a14aeaf11ea8c0a8ab7ed3165d6b210675089226d
+SHA-1: 79bd81bcb8f1a93222cf13994203ff8f4a746cac
+ZIP entries: 318
+Uncompressed file bytes: 271,566,484
+
+The full ZIP is delivered as a separate artifact. It is not committed to this public repository because it contains the user's server worlds and access-control/player data.
