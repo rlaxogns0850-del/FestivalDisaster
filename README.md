@@ -21,6 +21,8 @@ The supplied server config already defines eight manor mission station keys. The
 
 The extension checks the active round, player participation and mission completion, reserves a station clue for the first completer (retaining that reservation while their inventory is full), retries after space is cleared, prevents duplicate clue publication per round, and writes public clues into the existing GameManager evidence list. See `docs/EVIDENCE_EXPANSION_KO.md`.
 
+The existing FestivalLobby portal pads are intentionally unchanged: the left disaster pad still runs `/festival join`, and the right chase pad still runs `/chase join`. The host's three-mode selection menu is opened separately with `/festivalflow menu` (OP only).
+
 ## Verification
 
 - GitHub Actions run 20 (`963a63d`): **Gradle `clean test build` passed** on Java 21 against Paper API 1.21.1. The 0.2.0 plugin JAR artifact was uploaded and inspected.
