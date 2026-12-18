@@ -1,0 +1,29 @@
+.gradle/
+build/
+out/
+*.class
+*.log
+.idea/
+.vscode/
+.DS_Store
+# Never commit server runtime or player/world data.
+server/
+world/
+world_nether/
+world_the_end/
+festival_lobby/
+festival_disaster_manor_v6/
+festival_chase_440_v7/
+plugins/
+logs/
+cache/
+crash-reports/
+usercache.json
+whitelist.json
+ops.json
+banned-players.json
+banned-ips.json
+/reference/
+
+# The binary resource pack is delivered separately; keep its checksum/docs here.
+/resourcepack/*.zip
