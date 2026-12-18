@@ -9,7 +9,7 @@
 - Added Java state-machine tests and GitHub Actions build workflow.
 - Hardened transition against unrelated Chase queue entries and verifies legacy participant registration before starting.
 - Fixed 1.21.1 resource-pack CustomModelData predicates and PAPER override order in resource pack v0.7.9.
-- GitHub Actions run 16 completed successfully: Java 21 + Paper API 1.21.1 `gradle clean test build`; plugin JAR artifact uploaded.
+- GitHub Actions run 20 completed successfully: Java 21 + Paper API 1.21.1 `gradle clean test build`; all 10 JUnit tests passed; `FestivalFlow-0.2.0-SNAPSHOT.jar` artifact uploaded and inspected (8 classes, Java 21 bytecode).
 
 - Added supplemental reward and publication handling for the `puppet`, `candy`, `lantern`, and `fortune` manor stations (CustomModelData 5121–5124).
 - Added config-editable Korean clue drafts, round-level duplicate prevention, inventory-full retry, and unit tests for catalog mappings.
