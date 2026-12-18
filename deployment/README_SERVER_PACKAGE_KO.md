@@ -52,3 +52,12 @@
 - 전체 패키지 정적 검사 32/32 통과
 
 실제 서버 프로세스 기동 및 4~16명 인게임 테스트는 수행하지 않았습니다. 이 저장소에는 월드·화이트리스트·운영자 정보가 포함된 개인 서버 ZIP을 업로드하지 않고, 소스와 배포 검수 도구만 보관합니다.
+
+
+## Final ZIP checksum
+- File: `FestivalDisaster-Server-v1.2.8-Paper-1.21.1.zip`
+- Size: 220,764,827 bytes
+- SHA-256: `805672f0d599fa8be2bed79a14aeaf11ea8c0a8ab7ed3165d6b210675089226d`
+- SHA-1: `79bd81bcb8f1a93222cf13994203ff8f4a746cac`
+- 318 entries; ZIP integrity verified.
+- See `deployment/SERVER_BUNDLE_HASHES.txt`.
