@@ -27,3 +27,11 @@ banned-ips.json
 
 # The binary resource pack is delivered separately; keep its checksum/docs here.
 /resourcepack/*.zip
+
+# Do not publish assembled server distributions or world/player data.
+/FestivalDisaster-Server-*/
+/server-bundles/
+/distribution/
+/CLIENT_RESOURCE_PACK/
+*.download
+session.lock
